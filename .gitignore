@@ -1,0 +1,32 @@
+
+# Entorno virtual
+.venv/
+
+# Variables de entorno y credenciales
+.env
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Base de datos local
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Datos descargados y procesados
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Modelos generados
+models/*.joblib
+models/*.pkl
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

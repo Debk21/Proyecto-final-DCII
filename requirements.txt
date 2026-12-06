@@ -1,0 +1,16 @@
+# Ingesta de datos
+ucimlrepo==0.0.7
+python-dotenv==1.2.4
+pandas==3.1.2
+
+# Procesamiento de datos
+polars==2.2.0
+duckdb==2.0.1
+pyarrow==26.0.1
+
+# Base de datos
+SQLAlchemy==2.0.58
+
+# Aprendizaje automatico
+scikit-learn==1.9.1
+joblib==1.6.0

@@ -1,0 +1,26 @@
+{
+    "logistic_regression": {
+        "accuracy": 0.7591507243171514,
+        "precision": 0.2592433361994841,
+        "recall": 0.5699432892249527,
+        "f1_score": 0.35638297872340424,
+        "best_cv_f1": 0.370967621630903,
+        "best_params": {
+            "classifier__C": 1,
+            "classifier__class_weight": "balanced"
+        }
+    },
+    "random_forest": {
+        "accuracy": 0.8564635629768882,
+        "precision": 0.4076923076923077,
+        "recall": 0.500945179584121,
+        "f1_score": 0.4495335029686175,
+        "best_cv_f1": 0.454405452453289,
+        "best_params": {
+            "classifier__class_weight": "balanced",
+            "classifier__max_depth": 20,
+            "classifier__min_samples_split": 5,
+            "classifier__n_estimators": 200
+        }
+    }
+}
