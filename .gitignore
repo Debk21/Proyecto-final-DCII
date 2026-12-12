@@ -1,9 +1,9 @@
-
 # Entorno virtual
 .venv/
 
 # Variables de entorno y credenciales
 .env
+.venv312/
 
 # Archivos temporales de Python
 __pycache__/

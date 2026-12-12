@@ -72,6 +72,7 @@ Estos valores se conservan durante las etapas iniciales y se gestionan posterior
 | SQLAlchemy 2.0 | Conexión y operaciones con la base de datos |
 | Scikit-learn | Preprocesamiento y modelos de Machine Learning |
 | GridSearchCV | Optimización de hiperparámetros |
+| StratifiedKFold | Validación cruzada estratificada |
 | Joblib | Serialización y almacenamiento del modelo |
 | Python-dotenv | Gestión de variables de entorno |
 
@@ -214,7 +215,9 @@ Se entrenan dos modelos de clasificación:
 1. Regresión Logística.
 2. Random Forest.
 
-Para ambos modelos se utiliza `GridSearchCV`, con validación cruzada de cinco particiones (*5-fold cross-validation*).
+Para ambos modelos se utiliza `GridSearchCV`, con validación cruzada estratificada de cinco particiones mediante `StratifiedKFold`.
+
+La validación cruzada utiliza una semilla fija (`RANDOM_STATE=42`) y mezcla los datos antes de generar las particiones. Esto permite obtener divisiones reproducibles bajo las mismas condiciones.
 
 La métrica utilizada para seleccionar los hiperparámetros es F1-Score, debido al desbalance existente entre las clases de la variable objetivo.
 
@@ -222,28 +225,28 @@ Una vez finalizada la optimización, ambos modelos se evalúan sobre el conjunto
 
 ## 7. Resultados y evaluación
 
-Los siguientes resultados corresponden a una ejecución completa del pipeline.
+Los siguientes resultados corresponden a la ejecución del pipeline con Python 3.12.10 y la configuración de validación cruzada estratificada definida en el proyecto.
 
 ### Comparación de modelos
 
 | Métrica | Regresión Logística | Random Forest |
 |---|---:|---:|
-| Accuracy | 0.7672 | **0.8621** |
-| Precision | 0.2725 | **0.4267** |
-| Recall | **0.5926** | 0.5198 |
-| F1-Score | 0.3733 | **0.4687** |
-| F1-Score (validación cruzada) | 0.3689 | **0.4486** |
+| Accuracy | 0.7701 | **0.8620** |
+| Precision | 0.2779 | **0.4250** |
+| Recall | **0.6040** | 0.5085 |
+| F1-Score | 0.3807 | **0.4630** |
+| F1-Score (validación cruzada) | 0.3671 | **0.4515** |
 
 ### Mejores hiperparámetros
 
 **Regresión Logística**
 
-- `C`: 100
+- `C`: 10
 - `class_weight`: balanced
 
 **Random Forest**
 
-- `n_estimators`: 200
+- `n_estimators`: 100
 - `max_depth`: 20
 - `min_samples_split`: 5
 - `class_weight`: balanced
@@ -254,27 +257,20 @@ Se selecciona **Random Forest** como modelo final, ya que obtuvo el mejor result
 
 Sus métricas principales fueron:
 
-- Accuracy: 0.8621.
-- Precision: 0.4267.
-- Recall: 0.5198.
-- F1-Score: 0.4687.
-
-La matriz de confusión obtenida fue:
-
-```text
-[[7246  739]
- [ 508  550]]
-```
+- Accuracy: 0.8620.
+- Precision: 0.4250.
+- Recall: 0.5085.
+- F1-Score: 0.4630.
 
 ### Interpretación de los resultados
 
 Random Forest presenta un mejor equilibrio entre Precision y Recall que la Regresión Logística, reflejado en su mayor F1-Score.
 
-El Recall de 0.5198 indica que el modelo identifica aproximadamente el 52 % de los clientes que efectivamente aceptaron la oferta.
+El Recall de 0.5085 indica que el modelo identifica aproximadamente el 51 % de los clientes que efectivamente aceptaron la oferta.
 
-Por otro lado, la Precision de 0.4267 muestra que, entre los clientes clasificados como posibles aceptantes, aproximadamente el 43 % pertenece realmente a esa categoría.
+Por otro lado, la Precision de 0.4250 muestra que, entre los clientes clasificados como posibles aceptantes, aproximadamente el 43 % pertenece realmente a esa categoría.
 
-Aunque Random Forest obtiene un Accuracy de 86.21 %, esta métrica debe interpretarse considerando el desbalance de clases. Por este motivo, la comparación también contempla Precision, Recall y F1-Score.
+Aunque Random Forest obtiene un Accuracy de 86.20 %, esta métrica debe interpretarse considerando el desbalance de clases. Por este motivo, la comparación también contempla Precision, Recall y F1-Score.
 
 Los resultados representan una evaluación inicial de los modelos y ofrecen una base para futuras mejoras en el proceso de clasificación.
 
@@ -284,22 +280,22 @@ Los resultados representan una evaluación inicial de los modelos y ofrecen una 
 
 Para ejecutar el proyecto se necesita:
 
-- Python 3.14.7.
+- Python 3.12.10.
 - Git.
 - Una conexión a Internet para descargar el conjunto de datos y las dependencias.
 
 ### 1. Clonar el repositorio
 
-Una vez publicado en GitHub, clonar el repositorio:
+Clonar el repositorio desde GitHub:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/Debk21/Proyecto-final-DCII.git
 ```
 
 Ingresar al directorio:
 
 ```bash
-cd bank-marketing-project
+cd Proyecto-final-DCII
 ```
 
 ### 2. Crear el entorno virtual
@@ -307,7 +303,7 @@ cd bank-marketing-project
 En Windows PowerShell:
 
 ```powershell
-py -3.14 -m venv .venv
+py -3.12 -m venv .venv
 ```
 
 Activar el entorno virtual:
@@ -417,9 +413,11 @@ El proyecto está diseñado para ejecutar el flujo completo desde un único punt
 
 La ingesta automática permite obtener nuevamente los datos originales y las etapas posteriores generan los archivos procesados, la base de datos y los resultados del entrenamiento.
 
-Se realizó una prueba de ejecución desde cero eliminando previamente la base de datos SQLite y volviendo a ejecutar el pipeline.
+Se realizó una prueba de ejecución desde cero, utilizando un clon del repositorio, creando un nuevo entorno virtual e instalando las dependencias indicadas en `requirements.txt`.
 
-Esta comprobación permite verificar que la base de datos puede reconstruirse a partir de las etapas anteriores y que el entrenamiento no depende de una base de datos previamente existente.
+También se ejecutó el entrenamiento dos veces consecutivas con los mismos datos y configuración. En ambas ejecuciones se obtuvieron los mismos hiperparámetros y métricas de evaluación.
+
+Esta comprobación permite verificar la reproducibilidad de los resultados bajo las mismas condiciones de ejecución.
 
 Para reproducir el proceso en otro equipo se deben seguir los pasos de instalación y configuración indicados en este documento.
 

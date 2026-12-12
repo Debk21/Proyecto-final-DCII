@@ -7,7 +7,11 @@ import pandas as pd
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
-from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.model_selection import (
+    train_test_split,
+    GridSearchCV,
+    StratifiedKFold
+)
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
@@ -128,7 +132,9 @@ if __name__ == "__main__":
     # Crear el pipeline de Random Forest
     random_forest_pipeline = Pipeline(steps=[
         ("preprocessor", preprocessor),
-        ("classifier", RandomForestClassifier(random_state=RANDOM_STATE))
+        ("classifier", RandomForestClassifier(
+            random_state=RANDOM_STATE
+        ))
     ])
 
     # Definir las combinaciones de hiperparametros
@@ -145,11 +151,18 @@ if __name__ == "__main__":
         "classifier__class_weight": [None, "balanced"]
     }
 
+    # Configurar la validacion cruzada estratificada y reproducible
+    cross_validation = StratifiedKFold(
+        n_splits=5,
+        shuffle=True,
+        random_state=RANDOM_STATE
+    )
+
     # Configurar la busqueda de hiperparametros
     grid_search = GridSearchCV(
         estimator=model_pipeline,
         param_grid=param_grid,
-        cv=5,
+        cv=cross_validation,
         scoring="f1",
         n_jobs=-1,
         verbose=1
@@ -159,7 +172,7 @@ if __name__ == "__main__":
     grid_search_rf = GridSearchCV(
         estimator=random_forest_pipeline,
         param_grid=param_grid_rf,
-        cv=5,
+        cv=cross_validation,
         scoring="f1",
         n_jobs=-1,
         verbose=1

@@ -1,21 +1,21 @@
 {
     "logistic_regression": {
-        "accuracy": 0.7591507243171514,
-        "precision": 0.2592433361994841,
-        "recall": 0.5699432892249527,
-        "f1_score": 0.35638297872340424,
-        "best_cv_f1": 0.370967621630903,
+        "accuracy": 0.7686608426407165,
+        "precision": 0.27184466019417475,
+        "recall": 0.5822306238185255,
+        "f1_score": 0.37063778580024065,
+        "best_cv_f1": 0.3710519065903387,
         "best_params": {
-            "classifier__C": 1,
+            "classifier__C": 100,
             "classifier__class_weight": "balanced"
         }
     },
     "random_forest": {
-        "accuracy": 0.8564635629768882,
-        "precision": 0.4076923076923077,
-        "recall": 0.500945179584121,
-        "f1_score": 0.4495335029686175,
-        "best_cv_f1": 0.454405452453289,
+        "accuracy": 0.8579011390025434,
+        "precision": 0.4080971659919028,
+        "recall": 0.4763705103969754,
+        "f1_score": 0.43959877889228083,
+        "best_cv_f1": 0.459336488104735,
         "best_params": {
             "classifier__class_weight": "balanced",
             "classifier__max_depth": 20,
