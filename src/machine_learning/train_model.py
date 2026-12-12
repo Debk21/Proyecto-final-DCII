@@ -78,6 +78,12 @@ if __name__ == "__main__":
     # Cargar los datos desde SQLite
     data = load_data_from_database()
 
+    # Ordenar los registros para garantizar una ejecucion reproducible
+    data = data.sort_values(
+        by=data.columns.tolist(),
+        kind="mergesort"
+    ).reset_index(drop=True)
+
     # Separar las variables predictoras y la variable objetivo
     # Excluir duration para evitar fuga de informacion
     X = data.drop(columns=["y", "duration"])

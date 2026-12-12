@@ -44,10 +44,11 @@ def transform_with_duckdb(data):
     # Registrar el DataFrame de Polars para consultarlo desde DuckDB    
     connection.register('bank_marketing', data)
 
-    # Consultar la cantidad de registros y eliminar duplicados
+    # Consultar la cantidad de registros, eliminar duplicados y ordenar los datos
     transformed_data = connection.sql("""
         SELECT DISTINCT *
         FROM bank_marketing
+        ORDER BY ALL
     """).pl()
 
     # Cerrar la conexion
