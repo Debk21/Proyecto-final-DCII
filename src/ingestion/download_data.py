@@ -34,19 +34,6 @@ def download_dataset():
     return data
 
 
-    # Mostrar las primeras filas del conjunto de datos
-    print("\nPrimeras filas del conjunto de datos:")
-    print(data.head())
-
-    # Mostrar las dimensiones del conjunto de datos
-    print("\nDimensiones del conjunto de datos:")
-    print(data.shape)
-
-    # Mostrar los nombres de las columnas
-    print("\nColumnas:")
-    print(data.columns.tolist())
-
-
 if __name__ == "__main__":
     data = download_dataset()
 

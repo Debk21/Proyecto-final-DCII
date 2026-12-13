@@ -199,10 +199,12 @@ También se excluye la variable `duration` del conjunto de predictores porque re
 Se utiliza `ColumnTransformer` para aplicar transformaciones diferenciadas según el tipo de variable.
 
 **Variables numéricas:**
+
 - Imputación de valores faltantes mediante la mediana.
 - Estandarización mediante `StandardScaler`.
 
 **Variables categóricas:**
+
 - Imputación de valores faltantes mediante la categoría más frecuente.
 - Codificación mediante `OneHotEncoder`.
 
@@ -229,13 +231,13 @@ Los siguientes resultados corresponden a la ejecución del pipeline con Python 3
 
 ### Comparación de modelos
 
-| **Métrica**                   | **Regresión Logística** | **Random Forest** |
-| ----------------------------- | ----------------------- | ----------------- |
-| Accuracy                      | 0.7691                  | **0.8591**        |
-| Precision                     | 0.2759                  | **0.4172**        |
-| Recall                        | **0.5992**              | 0.5142            |
-| F1-Score                      | 0.3778                  | **0.4606**        |
-| F1-Score (validación cruzada) | 0.3668                  | **0.4547**        |
+| **Métrica** | **Regresión Logística** | **Random Forest** |
+|---|---:|---:|
+| Accuracy | 0.7691 | **0.8591** |
+| Precision | 0.2759 | **0.4172** |
+| Recall | **0.5992** | 0.5142 |
+| F1-Score | 0.3778 | **0.4606** |
+| F1-Score (validación cruzada) | 0.3668 | **0.4547** |
 
 ### Mejores hiperparámetros
 
@@ -372,20 +374,22 @@ El archivo `.env` es local y no debe publicarse en GitHub.
 
 ## 9. Ejecución del proyecto
 
-Una vez instalado el entorno y configuradas las variables necesarias, ejecutar el pipeline completo desde el directorio principal del proyecto:
+Una vez instalado el entorno y configuradas las variables necesarias, el pipeline completo se ejecuta desde el directorio principal del proyecto.
+
+Ejecutar el siguiente comando:
 
 ```bash
 python -m src.main
 ```
 
-Este comando ejecuta automáticamente las cuatro etapas en el siguiente orden:
+Este comando coordina automáticamente las cuatro etapas del proceso, en el siguiente orden:
 
-1. Descarga de los datos.
-2. Transformación y procesamiento.
-3. Almacenamiento en SQLite.
-4. Entrenamiento y evaluación de los modelos.
+1. Descarga de los datos desde UCI.
+2. Transformación y procesamiento mediante Polars y DuckDB.
+3. Almacenamiento de los datos en SQLite mediante SQLAlchemy 2.0.
+4. Entrenamiento, optimización y evaluación de los modelos de Machine Learning.
 
-Al finalizar correctamente, se muestra el mensaje:
+Al finalizar correctamente la ejecución, se muestra el mensaje:
 
 ```text
 Pipeline ejecutado correctamente.
