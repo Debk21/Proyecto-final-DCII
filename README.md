@@ -229,24 +229,24 @@ Los siguientes resultados corresponden a la ejecución del pipeline con Python 3
 
 ### Comparación de modelos
 
-| Métrica | Regresión Logística | Random Forest |
-|---|---:|---:|
-| Accuracy | 0.7701 | **0.8620** |
-| Precision | 0.2779 | **0.4250** |
-| Recall | **0.6040** | 0.5085 |
-| F1-Score | 0.3807 | **0.4630** |
-| F1-Score (validación cruzada) | 0.3671 | **0.4515** |
+| **Métrica**                   | **Regresión Logística** | **Random Forest** |
+| ----------------------------- | ----------------------- | ----------------- |
+| Accuracy                      | 0.7691                  | **0.8591**        |
+| Precision                     | 0.2759                  | **0.4172**        |
+| Recall                        | **0.5992**              | 0.5142            |
+| F1-Score                      | 0.3778                  | **0.4606**        |
+| F1-Score (validación cruzada) | 0.3668                  | **0.4547**        |
 
 ### Mejores hiperparámetros
 
 **Regresión Logística**
 
-- `C`: 10
+- `C`: 100
 - `class_weight`: balanced
 
 **Random Forest**
 
-- `n_estimators`: 100
+- `n_estimators`: 200
 - `max_depth`: 20
 - `min_samples_split`: 5
 - `class_weight`: balanced
@@ -257,20 +257,20 @@ Se selecciona **Random Forest** como modelo final, ya que obtuvo el mejor result
 
 Sus métricas principales fueron:
 
-- Accuracy: 0.8620.
-- Precision: 0.4250.
-- Recall: 0.5085.
-- F1-Score: 0.4630.
+- Accuracy: 0.8591.
+- Precision: 0.4172.
+- Recall: 0.5142.
+- F1-Score: 0.4606.
 
 ### Interpretación de los resultados
 
 Random Forest presenta un mejor equilibrio entre Precision y Recall que la Regresión Logística, reflejado en su mayor F1-Score.
 
-El Recall de 0.5085 indica que el modelo identifica aproximadamente el 51 % de los clientes que efectivamente aceptaron la oferta.
+El Recall de 0.5142 indica que el modelo identifica aproximadamente el 51 % de los clientes que efectivamente aceptaron la oferta.
 
-Por otro lado, la Precision de 0.4250 muestra que, entre los clientes clasificados como posibles aceptantes, aproximadamente el 43 % pertenece realmente a esa categoría.
+Por otro lado, la Precision de 0.4172 muestra que, entre los clientes clasificados como posibles aceptantes, aproximadamente el 42 % pertenece realmente a esa categoría.
 
-Aunque Random Forest obtiene un Accuracy de 86.20 %, esta métrica debe interpretarse considerando el desbalance de clases. Por este motivo, la comparación también contempla Precision, Recall y F1-Score.
+Aunque Random Forest obtiene un Accuracy de 85.91 %, esta métrica debe interpretarse considerando el desbalance de clases. Por este motivo, la comparación también contempla Precision, Recall y F1-Score.
 
 Los resultados representan una evaluación inicial de los modelos y ofrecen una base para futuras mejoras en el proceso de clasificación.
 
